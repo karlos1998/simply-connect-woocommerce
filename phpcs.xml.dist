@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<ruleset name="Simply Connect for WooCommerce">
+    <description>WordPress coding standards for the Simply Connect WooCommerce plugin.</description>
+    <file>simply-connect-sms-for-woocommerce.php</file>
+    <file>src</file>
+    <file>views</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <arg name="basepath" value="."/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <config name="ignore_warnings_on_exit" value="1"/>
+    <rule ref="PSR12"/>
+    <rule ref="WordPress.Security.ValidatedSanitizedInput"/>
+    <rule ref="WordPress.Security.NonceVerification"/>
+    <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps"><exclude-pattern>src/*</exclude-pattern></rule>
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array"><element value="simply-connect-sms-for-woocommerce"/></property>
+        </properties>
+    </rule>
+</ruleset>

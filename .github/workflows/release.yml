@@ -1,0 +1,20 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: zip
+      - run: composer install --no-dev --classmap-authoritative --no-interaction
+      - run: php scripts/build-release.php
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: build/simply-connect-sms-for-woocommerce.zip
