@@ -12,9 +12,9 @@ if (!is_file($path)) {
 
 $document = json_decode((string) file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
 $required = [
-    'get /api/v1/external/endpoints',
-    'post /api/v1/external/messages',
-    'get /api/v1/external/messages/{messageId}',
+    'get /api/external/v1/endpoints',
+    'post /api/external/v1/messages',
+    'get /api/external/v1/messages/{messageId}',
 ];
 
 foreach ($required as $operation) {

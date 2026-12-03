@@ -27,7 +27,7 @@ final class ApiClient
      */
     public function endpoints(): array
     {
-        $response = $this->send('GET', '/api/v1/external/endpoints');
+        $response = $this->send('GET', '/api/external/v1/endpoints');
         $data     = $this->decode($response);
 
         if (! array_is_list($data)) {
@@ -62,7 +62,7 @@ final class ApiClient
         try {
             $response = $this->send(
                 'POST',
-                '/api/v1/external/messages',
+                '/api/external/v1/messages',
                 array(
                     'endpointId' => $endpoint_id,
                     'to'         => $to,
@@ -102,7 +102,7 @@ final class ApiClient
      */
     public function message(string $message_id): array
     {
-        $response = $this->send('GET', '/api/v1/external/messages/' . rawurlencode($message_id));
+        $response = $this->send('GET', '/api/external/v1/messages/' . rawurlencode($message_id));
         $data     = $this->decode($response);
 
         if (! is_string($data['id'] ?? null) || ! is_string($data['status'] ?? null)) {

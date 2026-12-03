@@ -4,7 +4,7 @@
  * Plugin Name:       Simply Connect SMS for WooCommerce
  * Plugin URI:        https://simply-connect.ovh
  * Description:       Send transactional WooCommerce SMS messages through your Simply Connect gateways.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Author:            Simply Connect
@@ -21,7 +21,7 @@
 
 defined('ABSPATH') || exit;
 
-define('SIMPLY_CONNECT_WOOCOMMERCE_VERSION', '0.1.0');
+define('SIMPLY_CONNECT_WOOCOMMERCE_VERSION', '0.2.0');
 define('SIMPLY_CONNECT_WOOCOMMERCE_FILE', __FILE__);
 define('SIMPLY_CONNECT_WOOCOMMERCE_PATH', plugin_dir_path(__FILE__));
 
